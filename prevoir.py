@@ -194,6 +194,8 @@ def main(out_path):
         raw, minutes = hj.result(), mj.result()
     fcs = {m: modeles.hours(H) for m, H in raw.items() if H}
     missing = sorted(m for m, H in raw.items() if not H)
+    if not fcs:   # hourly request failed: every model input would be NaN, keep the forecast already published instead
+        raise RuntimeError('aucun modèle horaire reçu : prévision non écrite')
 
     # ---------- hour by hour, until the end of the 7th day ----------
     # The hourly models were trained on day-before forecasts: beyond 48 h the fine models are missing,
