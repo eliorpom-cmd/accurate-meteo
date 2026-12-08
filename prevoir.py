@@ -168,7 +168,7 @@ def demi_passee(hs, part):
         return None
     ratios = [h['ratio'] for h in sel if h['ratio'] is not None]
     rains = [h['pluie_mm'] for h in sel]
-    rain = sum(rains) if None not in rains else 0
+    rain = sum(r for r in rains if r is not None)   # hours not measured add nothing, the others still count
     if len(ratios) >= 2:
         c = CATS[score.category(rain, sum(ratios) / len(ratios), score.RAIN_BLOCK)]
     else:

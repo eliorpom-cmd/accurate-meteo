@@ -100,5 +100,33 @@ class NoHourlyDataTest(unittest.TestCase):
         self.assertIn('icon_eu', out['modeles_absents'])
 
 
+class HalfDayAlreadyOverTest(unittest.TestCase):
+    # demi_passee rebuilds a half-day from its 6 past hours (labelled by their start, 6-11 h for the morning).
+
+    @staticmethod
+    def morning(rains, ratio=0.3):
+        return [{'heure': f'2026-12-08T{6 + i:02d}:00+01:00', 'condition': 'couvert', 'temperature': 5.0,
+                 'pluie_mm': r, 'vent_kmh': 10.0, 'rafales_kmh': 20.0 + i, 'ratio': ratio,
+                 'mesure': {'ciel': True, 'station': r is not None}} for i, r in enumerate(rains)]
+
+    def test_rain_measured_is_kept_when_one_hour_is_missing(self):
+        # 1 + 2 + 1.5 + 0 + 0.5 = 5 mm measured over the 5 known hours, the 3rd hour not (yet) given by the station.
+        # 5 mm >= RAIN_BLOCK (0.5 mm) whatever fell in the missing hour, so the morning was rainy: 'pluie'.
+        p = prevoir.demi_passee(self.morning([1.0, 2.0, None, 1.5, 0.0, 0.5]), 'matin')
+        self.assertEqual(p['condition'], 'pluie')
+
+    def test_no_rain_known_falls_back_to_the_sky(self):
+        # No station at all (no MF_API_KEY): rain unknown, the sky decides. Mean ratio 0.3 < MIXED (0.4) -> 'couvert'.
+        p = prevoir.demi_passee(self.morning([None] * 6), 'matin')
+        self.assertEqual(p['condition'], 'couvert')
+        self.assertEqual(p['rafales_kmh'], 25.0)   # max of 20..25
+        self.assertTrue(p['passe'])
+
+    def test_light_rain_known_stays_dry(self):
+        # 0.1 + 0.2 = 0.3 mm < 0.5 mm: not a rainy half-day, the sky decides -> 'couvert'.
+        p = prevoir.demi_passee(self.morning([0.1, None, 0.2, None, 0.0, 0.0]), 'matin')
+        self.assertEqual(p['condition'], 'couvert')
+
+
 if __name__ == '__main__':
     unittest.main()
