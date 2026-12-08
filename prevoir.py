@@ -204,7 +204,9 @@ def main(out_path):
     # so those hours are flagged as less precise (the half-day models stay the reference there)
     start = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
     last_day = now.astimezone(score.PARIS).date() + timedelta(days=7)
-    end = datetime(last_day.year, last_day.month, last_day.day, 23, tzinfo=score.PARIS).astimezone(timezone.utc)
+    # last key = end of the 23-24 h hour (keys are hour ends, published hours carry their start)
+    end = datetime(last_day.year, last_day.month, last_day.day, 23, tzinfo=score.PARIS).astimezone(timezone.utc) \
+        + timedelta(hours=1)
     keys = [start + timedelta(hours=i) for i in range(int((end - start).total_seconds() // 3600) + 1)]
     # Model keys are hour ENDS (Météo-France / Open-Meteo: rain, sky and gusts of the hour ending at k). Published hours
     # carry their START, as people read them ("19 h" = 19 h to 20 h): sky, rain and gusts of the hour ending at k,

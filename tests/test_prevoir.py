@@ -168,5 +168,29 @@ class PastHoursTest(unittest.TestCase):
         self.assertEqual({h['condition'] for h in self.past({})}, {'soleil'})
 
 
+class HorizonTest(unittest.TestCase):
+    # Hourly forecast "until the end of the 7th day": hours labelled by their start, so the last one is 23:00 (23-24 h)
+    # of today + 7 days in Paris.
+
+    def test_last_hour_of_the_last_day(self):
+        # 8 Dec 2026, 10:07 UTC = 11:07 in Paris (UTC+1). First hour 11:00 (the current one), last day 15 Dec.
+        # 11:00..23:00 on the 8th = 13 hours, then 7 full days of 24 = 168: 181 hours, the last labelled 23:00 on the 15th.
+        hs = run_main(utc(2026, 12, 8, 10, 7), one_model_answers(utc(2026, 12, 7, 0, 0), 240))['heures']
+        self.assertEqual(hs[0]['heure'], '2026-12-08T11:00+01:00')
+        self.assertEqual(hs[-1]['heure'], '2026-12-15T23:00+01:00')
+        self.assertEqual(len(hs), 181)
+
+    def test_last_hour_on_the_autumn_clock_change(self):
+        # 18 Oct 2026, 10:00 UTC = 12:00 in Paris (UTC+2). Last day: Sunday 25 Oct, clocks go back at 3 h, 25 hours long.
+        # 12:00..23:00 on the 18th = 12, 19..24 Oct = 6 x 24 = 144, 25 Oct = 25: 181 hours, all labels different.
+        hs = run_main(utc(2026, 10, 18, 10, 0), one_model_answers(utc(2026, 10, 17, 0, 0), 240))['heures']
+        labels = [h['heure'] for h in hs]
+        self.assertEqual(labels[-1], '2026-10-25T23:00+01:00')
+        self.assertEqual(len(labels), 181)
+        self.assertEqual(len(set(labels)), 181)
+        self.assertIn('2026-10-25T02:00+02:00', labels)
+        self.assertIn('2026-10-25T02:00+01:00', labels)
+
+
 if __name__ == '__main__':
     unittest.main()
