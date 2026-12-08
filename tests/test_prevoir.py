@@ -128,5 +128,45 @@ class HalfDayAlreadyOverTest(unittest.TestCase):
         self.assertEqual(p['condition'], 'couvert')
 
 
+class PastHoursTest(unittest.TestCase):
+    # 15 June 2026, 10:30 UTC = 12:30 in Paris (UTC+2): the past hours run from 6 h local = 04:00 UTC to 10:00 UTC,
+    # 7 keys (hour ends) giving 6 hours labelled by their start, 06:00 to 11:00 local.
+    # The satellite has published nothing yet, so no hour has a measured sky. Sun elevation at mid-hour (score.sky_info):
+    # 03:30 UTC -3.5° (night), 04:30 UTC 5.4° (low sun), then above 15°: daylight.
+    NOW = utc(2026, 6, 15, 10, 30)
+
+    @staticmethod
+    def station(rain_by_end):
+        return lambda k: {'temperature': 15.0, 'pluie_mm': rain_by_end.get(k, 0.0), 'vent': 2.0, 'rafales': 5.0}
+
+    def past(self, rain_by_end):
+        with mock.patch.object(prevoir, 'run', side_effect=fake_run), \
+                mock.patch.object(prevoir, 'sky_today', return_value={}), \
+                mock.patch.object(prevoir, 'station_hour', side_effect=self.station(rain_by_end)):
+            return prevoir.passees(self.NOW, {}, score.HOURLY_MODELS)
+
+    def test_labels(self):
+        hs = self.past({})
+        self.assertEqual([h['heure'] for h in hs], [f'2026-06-15T{h:02d}:00+02:00' for h in range(6, 12)])
+
+    def test_rain_measured_by_the_station_in_daylight_without_satellite(self):
+        # Hour ending 10:00 UTC (labelled 11:00 local): 3 mm measured >= RAIN_HOUR (0.2 mm). The sky is unknown,
+        # the model said 'soleil': the hour that was measured rainy must read 'pluie', as the night hours already do.
+        last = self.past({utc(2026, 6, 15, 10): 3.0})[-1]
+        self.assertEqual(last['heure'], '2026-06-15T11:00+02:00')
+        self.assertEqual(last['pluie_mm'], 3.0)
+        self.assertEqual(last['condition'], 'pluie')
+
+    def test_rain_measured_at_low_sun(self):
+        # Hour ending 05:00 UTC (labelled 06:00 local), sun at 5.4°: no sky ratio possible, 0.4 mm measured -> 'pluie'.
+        first = self.past({utc(2026, 6, 15, 5): 0.4})[0]
+        self.assertEqual(first['heure'], '2026-06-15T06:00+02:00')
+        self.assertEqual(first['condition'], 'pluie')
+
+    def test_dry_hour_keeps_the_forecast_sky(self):
+        # 0 mm everywhere: the forecast sky ('soleil' from the mocked model) is kept.
+        self.assertEqual({h['condition'] for h in self.past({})}, {'soleil'})
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -145,8 +145,10 @@ def passees(now, fcs, hourly_models):
         rain = o.get('pluie_mm')
         if ratio is not None:
             c = CATS[score.category(rain or 0, ratio, score.RAIN_HOUR)]
+        elif rain is not None and rain >= score.RAIN_HOUR:
+            c = 'pluie'   # rain measured, sky not (night, low sun, satellite not published yet)
         elif elev <= 0:
-            c = 'pluie' if rain is not None and rain >= score.RAIN_HOUR else 'nuit'
+            c = 'nuit'
         else:
             c = cond[i]['condition']
         val = lambda v, f: o[v] if o.get(v) is not None else f
