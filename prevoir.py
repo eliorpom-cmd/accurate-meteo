@@ -145,8 +145,10 @@ def passees(now, fcs, hourly_models):
         rain = o.get('pluie_mm')
         if ratio is not None:
             c = CATS[score.category(rain or 0, ratio, score.RAIN_HOUR)]
+        elif rain is not None and rain >= score.RAIN_HOUR:
+            c = 'pluie'   # rain measured, sky not (night, low sun, satellite not published yet)
         elif elev <= 0:
-            c = 'pluie' if rain is not None and rain >= score.RAIN_HOUR else 'nuit'
+            c = 'nuit'
         else:
             c = cond[i]['condition']
         val = lambda v, f: o[v] if o.get(v) is not None else f
@@ -168,7 +170,7 @@ def demi_passee(hs, part):
         return None
     ratios = [h['ratio'] for h in sel if h['ratio'] is not None]
     rains = [h['pluie_mm'] for h in sel]
-    rain = sum(rains) if None not in rains else 0
+    rain = sum(r for r in rains if r is not None)   # hours not measured add nothing, the others still count
     if len(ratios) >= 2:
         c = CATS[score.category(rain, sum(ratios) / len(ratios), score.RAIN_BLOCK)]
     else:
@@ -194,13 +196,17 @@ def main(out_path):
         raw, minutes = hj.result(), mj.result()
     fcs = {m: modeles.hours(H) for m, H in raw.items() if H}
     missing = sorted(m for m, H in raw.items() if not H)
+    if not fcs:   # hourly request failed: every model input would be NaN, keep the forecast already published instead
+        raise RuntimeError('aucun modèle horaire reçu : prévision non écrite')
 
     # ---------- hour by hour, until the end of the 7th day ----------
     # The hourly models were trained on day-before forecasts: beyond 48 h the fine models are missing,
     # so those hours are flagged as less precise (the half-day models stay the reference there)
     start = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
     last_day = now.astimezone(score.PARIS).date() + timedelta(days=7)
-    end = datetime(last_day.year, last_day.month, last_day.day, 23, tzinfo=score.PARIS).astimezone(timezone.utc)
+    # last key = end of the 23-24 h hour (keys are hour ends, published hours carry their start)
+    end = datetime(last_day.year, last_day.month, last_day.day, 23, tzinfo=score.PARIS).astimezone(timezone.utc) \
+        + timedelta(hours=1)
     keys = [start + timedelta(hours=i) for i in range(int((end - start).total_seconds() // 3600) + 1)]
     # Model keys are hour ENDS (Météo-France / Open-Meteo: rain, sky and gusts of the hour ending at k). Published hours
     # carry their START, as people read them ("19 h" = 19 h to 20 h): sky, rain and gusts of the hour ending at k,
