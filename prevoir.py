@@ -4,7 +4,7 @@ Runs every hour in GitHub Actions (.github/workflows/prevision.yml). No cache, n
 
 Usage: python prevoir.py [output path]   (default: out/prevision.json)
 """
-import json, os, subprocess, sys, time, urllib.request
+import json, os, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import joblib
@@ -42,6 +42,18 @@ def get(url):
             return json.load(urllib.request.urlopen(url, timeout=25))
         except Exception as e:
             err = e
+            if isinstance(e, urllib.error.HTTPError) and e.code == 429:
+                # Rate limit: GitHub's runners share their IPs with other Open-Meteo users, so the per-minute cap
+                # is sometimes already spent; it resets within a minute, a short retry (or curl, same IP) cannot help
+                if attempt == 2:
+                    break
+                try:
+                    reason = json.loads(e.read()).get('reason', '')
+                except Exception:
+                    reason = ''
+                print(f'  Open-Meteo 429 {reason}, nouvel essai dans 65 s', flush=True)
+                time.sleep(65)
+                continue
             try:  # curl fallback: some Python builds reject Open-Meteo's certificate chain now and then
                 return json.loads(subprocess.run(['curl', '-sf', '--max-time', '25', url],
                                                  capture_output=True, check=True).stdout)
