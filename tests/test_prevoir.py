@@ -100,6 +100,37 @@ class NoHourlyDataTest(unittest.TestCase):
         self.assertIn('icon_eu', out['modeles_absents'])
 
 
+class RainAcrossMidnightTest(unittest.TestCase):
+    # Open-Meteo's forecast_days counts UTC days: with one day, the 15-minute rain stops at 23:45 UTC. The next 3 hours
+    # (9 slots of 20 min, each also reading the slot after it) then ran out of data every evening.
+
+    @staticmethod
+    def answers(now, model='meteofrance_arome_france'):
+        """Hourly and 15-minute rain for one model, covering exactly the days asked for (yesterday + `days`)."""
+        first = now.replace(hour=0, minute=0) - timedelta(days=1)
+
+        def fetch(models, block, variables, days):
+            n = (1 + days) * (24 if block == 'hourly' else 96)
+            step = timedelta(hours=1) if block == 'hourly' else timedelta(minutes=15)
+            data = hourly_block(first, n) if block == 'hourly' else {
+                'time': [(first + step * i).strftime('%Y-%m-%dT%H:%M') for i in range(n)], 'precipitation': [0.1] * n}
+            return {m: data if m == model else None for m in models}
+        return fetch
+
+    def test_every_slot_has_rain_data_late_in_the_utc_day(self):
+        now, seen = utc(2026, 12, 8, 23, 30), {}
+
+        def spy(name, rows):
+            seen[name] = rows
+            return fake_run(name, rows)
+        with offline_main(now, self.answers(now)) as path, mock.patch.object(prevoir, 'run', side_effect=spy):
+            prevoir.main(path)
+        first = 3 + score.NOWCAST_MODELS.index('meteofrance_arome_france') * (3 + len(prevoir.modeles.NOW_CTX))
+        for row in seen['pluie2h']:   # rain of the previous, current and next slot: 20 min at 0.1 mm per 15 min
+            for v in row[first:first + 3]:
+                self.assertAlmostEqual(v, 0.1 * 20 / 15)
+
+
 class HalfDayAlreadyOverTest(unittest.TestCase):
     # demi_passee rebuilds a half-day from its 6 past hours (labelled by their start, 6-11 h for the morning).
 

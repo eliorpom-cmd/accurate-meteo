@@ -204,7 +204,8 @@ def main(out_path):
     all_models = sorted(set(hourly_models + trend_models + now_models))
     with ThreadPoolExecutor(max_workers=2) as pool:
         hj = pool.submit(fetch_all, all_models, 'hourly', ','.join(score.VARS), 9)
-        mj = pool.submit(fetch_all, now_models, 'minutely_15', 'precipitation', 1)
+        # 2 days: forecast_days counts UTC days, one day stops at 23:45 UTC, before the end of the next 3 hours
+        mj = pool.submit(fetch_all, now_models, 'minutely_15', 'precipitation', 2)
         raw, minutes = hj.result(), mj.result()
     fcs = {m: modeles.hours(H) for m, H in raw.items() if H}
     missing = sorted(m for m, H in raw.items() if not H)
