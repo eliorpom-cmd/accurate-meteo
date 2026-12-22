@@ -1,6 +1,6 @@
 # GRESIL en direct contre chaque modèle météo — Grenoble
 
-Prévisions de GRESIL réellement publiées (journal de production, 775 enregistrements du 09/10/2026 16 h UTC au 11/11/2026 08 h UTC), comparées à ce que chaque modèle météo annonçait avec la même avance (Open-Meteo Previous Runs) et à la station GRENOBLE-CEA-RADOME (dernière mesure : 11/11/2026 04 h UTC ; ciel : satellite). Tous notés sur les mêmes cas. Rien n'est rejoué pour GRESIL.
+Prévisions de GRESIL réellement publiées (journal de production, 1769 enregistrements du 09/10/2026 16 h UTC au 22/12/2026 18 h UTC), comparées à ce que chaque modèle météo annonçait avec la même avance (Open-Meteo Previous Runs) et à la station GRENOBLE-CEA-RADOME (dernière mesure : 22/12/2026 05 h UTC ; ciel : satellite). Tous notés sur les mêmes cas. Rien n'est rejoué pour GRESIL.
 
 ## Résumé
 
@@ -8,26 +8,26 @@ Prévisions de GRESIL réellement publiées (journal de production, 775 enregist
 
 | Échéance | Variable | GRESIL | Meilleur modèle seul | Écart [90 %] | Bat | Cas | Verdict |
 |---|---|---|---|---|---|---|---|
-| Veille, heure par heure | Ciel /100 | 84,3 | 83,6 (ecmwf_ifs025) | +0,7 [-3,5 ; 5,0] | 14/14 | 258 (31 j) | pas de différence sûre |
-| Veille, heure par heure | Pluie, réussite % | 48,4 | 42,1 (ukmo_seamless) | +6,3 [-3,3 ; 16,1] | 14/14 | 736 (32 j), 75 avec pluie | pas de différence sûre |
-| Veille, heure par heure | Température, erreur °C | 1,29 | 1,27 (meteoswiss_icon_ch2) | −0,03 [-0,16 ; 0,11] | 12/14 | 736 (32 j) | pas de différence sûre |
-| Veille, heure par heure | Vent, erreur m/s | 0,65 | 0,91 (gfs_seamless) | +0,26 [0,20 ; 0,32] | 14/14 | 736 (32 j) | GRESIL meilleur |
-| Veille, heure par heure | Rafales, erreur m/s | 1,53 | 2,13 (meteoswiss_icon_ch2) | +0,60 [0,42 ; 0,76] | 12/12 | 736 (32 j) | GRESIL meilleur |
-| Demi-journées J+1 | Ciel /100 | 87,6 | 81,9 (meteoswiss_icon_seamless) | +5,6 [-0,0 ; 11,3] | 9/9 | 62 (31 j) | pas de différence sûre |
-| Demi-journées J+1 | Température, erreur °C | 0,87 | 1,11 (icon_seamless) | +0,24 [0,04 ; 0,45] | 9/9 | 62 (31 j) | GRESIL meilleur |
-| Demi-journées J+2 | Ciel /100 | 81,0 | 79,5 (gfs_seamless) | +1,5 [-5,5 ; 8,5] | 9/9 | 60 (30 j) | pas de différence sûre |
-| Demi-journées J+2 | Température, erreur °C | 1,15 | 1,12 (icon_seamless) | −0,03 [-0,26 ; 0,20] | 7/9 | 60 (30 j) | pas de différence sûre |
-| Demi-journées J+3 | Ciel /100 | 72,6 | 77,1 (icon_seamless) | −4,5 [-14,0 ; 4,1] | 4/9 | 58 (29 j) | pas de différence sûre |
-| Demi-journées J+3 | Température, erreur °C | 1,26 | 1,07 (icon_seamless) | −0,19 [-0,38 ; 0,00] | 6/9 | 58 (29 j) | pas de différence sûre |
-| Demi-journées J+4 | Ciel /100 | 73,5 | 76,7 (ecmwf_ifs025) | −3,3 [-13,1 ; 6,4] | 7/8 | 55 (28 j) | pas de différence sûre |
-| Demi-journées J+4 | Température, erreur °C | 1,30 | 1,25 (meteoswiss_icon_seamless) | −0,05 [-0,29 ; 0,20] | 7/8 | 55 (28 j) | pas de différence sûre |
-| Demi-journées J+5 | Ciel /100 | 58,9 | 69,6 (icon_seamless) | −10,7 [-23,5 ; 1,9] | 2/6 | 54 (27 j) | pas de différence sûre |
-| Demi-journées J+5 | Température, erreur °C | 1,84 | 1,69 (ecmwf_ifs025) | −0,15 [-0,54 ; 0,24] | 3/6 | 54 (27 j) | pas de différence sûre |
-| Demi-journées J+6 | Ciel /100 | 63,1 | 57,7 (gem_seamless) | +5,4 [-1,9 ; 12,5] | 6/6 | 52 (26 j) | pas de différence sûre |
-| Demi-journées J+6 | Température, erreur °C | 1,86 | 1,68 (ecmwf_aifs025_single) | −0,18 [-0,73 ; 0,35] | 5/6 | 52 (26 j) | pas de différence sûre |
-| Demi-journées J+7 | Ciel /100 | 53,0 | 56,0 (ecmwf_ifs025) | −3,0 [-15,0 ; 9,0] | 3/4 | 50 (25 j) | pas de différence sûre |
-| Demi-journées J+7 | Température, erreur °C | 1,65 | 1,71 (ecmwf_aifs025_single) | +0,05 [-0,44 ; 0,53] | 4/4 | 50 (25 j) | pas de différence sûre |
-| 2 prochaines heures | Pluie, réussite % | 54,8 | 47,2 (meteoswiss_icon_ch1) | +7,6 [2,0 ; 14,8] | 8/8 | 4488 (34 j), 300 avec pluie | GRESIL meilleur |
+| Veille, heure par heure | Ciel /100 | 81,3 | 80,6 (ecmwf_ifs025) | +0,7 [-2,4 ; 3,9] | 14/14 | 538 (72 j) | pas de différence sûre |
+| Veille, heure par heure | Pluie, réussite % | 50,9 | 49,1 (icon_eu) | +1,8 [-3,0 ; 6,7] | 14/14 | 1720 (73 j), 284 avec pluie | pas de différence sûre |
+| Veille, heure par heure | Température, erreur °C | 1,38 | 1,38 (icon_d2) | −0,00 [-0,12 ; 0,13] | 12/14 | 1720 (73 j) | pas de différence sûre |
+| Veille, heure par heure | Vent, erreur m/s | 0,72 | 0,97 (icon_eu) | +0,25 [0,19 ; 0,31] | 14/14 | 1720 (73 j) | GRESIL meilleur |
+| Veille, heure par heure | Rafales, erreur m/s | 1,62 | 2,26 (meteoswiss_icon_ch2) | +0,64 [0,49 ; 0,78] | 12/12 | 1720 (73 j) | GRESIL meilleur |
+| Demi-journées J+1 | Ciel /100 | 81,7 | 78,6 (ecmwf_ifs025) | +3,1 [-0,8 ; 7,3] | 9/9 | 144 (72 j) | pas de différence sûre |
+| Demi-journées J+1 | Température, erreur °C | 1,02 | 1,17 (icon_seamless) | +0,15 [0,02 ; 0,27] | 9/9 | 144 (72 j) | GRESIL meilleur |
+| Demi-journées J+2 | Ciel /100 | 79,2 | 78,9 (ecmwf_ifs025) | +0,3 [-3,7 ; 4,6] | 9/9 | 142 (71 j) | pas de différence sûre |
+| Demi-journées J+2 | Température, erreur °C | 1,23 | 1,32 (icon_seamless) | +0,09 [-0,08 ; 0,26] | 9/9 | 142 (71 j) | pas de différence sûre |
+| Demi-journées J+3 | Ciel /100 | 75,9 | 74,7 (ecmwf_ifs025) | +1,2 [-4,2 ; 7,1] | 9/9 | 140 (70 j) | pas de différence sûre |
+| Demi-journées J+3 | Température, erreur °C | 1,38 | 1,38 (icon_seamless) | +0,00 [-0,16 ; 0,17] | 9/9 | 140 (70 j) | pas de différence sûre |
+| Demi-journées J+4 | Ciel /100 | 71,4 | 70,9 (ecmwf_ifs025) | +0,4 [-5,1 ; 5,7] | 8/8 | 137 (69 j) | pas de différence sûre |
+| Demi-journées J+4 | Température, erreur °C | 1,46 | 1,51 (meteoswiss_icon_seamless) | +0,04 [-0,17 ; 0,25] | 8/8 | 137 (69 j) | pas de différence sûre |
+| Demi-journées J+5 | Ciel /100 | 64,8 | 69,6 (ecmwf_aifs025_single) | −4,9 [-11,3 ; 1,3] | 5/6 | 136 (68 j) | pas de différence sûre |
+| Demi-journées J+5 | Température, erreur °C | 1,66 | 1,73 (ecmwf_ifs025) | +0,06 [-0,15 ; 0,29] | 6/6 | 136 (68 j) | pas de différence sûre |
+| Demi-journées J+6 | Ciel /100 | 62,4 | 65,5 (ecmwf_aifs025_single) | −3,1 [-9,5 ; 3,6] | 5/6 | 134 (67 j) | pas de différence sûre |
+| Demi-journées J+6 | Température, erreur °C | 1,75 | 1,85 (ecmwf_aifs025_single) | +0,10 [-0,22 ; 0,41] | 6/6 | 134 (67 j) | pas de différence sûre |
+| Demi-journées J+7 | Ciel /100 | 60,1 | 61,1 (ecmwf_aifs025_single) | −1,0 [-7,3 ; 5,3] | 3/4 | 132 (66 j) | pas de différence sûre |
+| Demi-journées J+7 | Température, erreur °C | 1,69 | 2,02 (ecmwf_aifs025_single) | +0,33 [0,03 ; 0,63] | 4/4 | 132 (66 j) | GRESIL meilleur |
+| 2 prochaines heures | Pluie, réussite % | 58,2 | 51,9 (meteofrance_arome_france) | +6,3 [2,7 ; 9,7] | 8/8 | 9930 (75 j), 1153 avec pluie | GRESIL meilleur |
 
 Ciel = soleil / mitigé / couvert / pluie, de jour seulement, crédit partiel entre catégories voisines. Réussite pluie = cas de pluie bien annoncés / (bien annoncés + manqués + fausses alertes) ; pluie = au moins 0.2 mm dans l'heure, 0.05 mm par tranche de 20 min.
 
@@ -37,203 +37,203 @@ Météo-France (meteofrance_seamless), ECMWF IFS (européen), ICON (allemand, ic
 
 | Échéance | Variable | Modèle | GRESIL | Modèle | Écart [90 %] | Verdict |
 |---|---|---|---|---|---|---|
-| Veille, heure par heure | Ciel /100 | meteofrance_seamless | 84,3 | 73,4 | +10,9 [4,5 ; 18,0] | GRESIL meilleur |
-| Veille, heure par heure | Ciel /100 | ecmwf_ifs025 | 84,3 | 83,6 | +0,7 [-3,5 ; 5,0] | pas de différence sûre |
-| Veille, heure par heure | Ciel /100 | icon_seamless | 84,3 | 77,1 | +7,3 [2,8 ; 12,1] | GRESIL meilleur |
-| Veille, heure par heure | Ciel /100 | gfs_seamless | 84,3 | 78,1 | +6,2 [1,1 ; 11,8] | GRESIL meilleur |
-| Veille, heure par heure | Pluie, réussite % | meteofrance_seamless | 48,4 | 28,7 | +19,7 [7,0 ; 30,4] | GRESIL meilleur |
-| Veille, heure par heure | Pluie, réussite % | ecmwf_ifs025 | 48,4 | 36,7 | +11,7 [2,6 ; 20,5] | GRESIL meilleur |
-| Veille, heure par heure | Pluie, réussite % | icon_seamless | 48,4 | 31,5 | +16,9 [7,1 ; 25,8] | GRESIL meilleur |
-| Veille, heure par heure | Pluie, réussite % | gfs_seamless | 48,4 | 39,3 | +9,1 [-1,7 ; 19,2] | pas de différence sûre |
-| Veille, heure par heure | Température, erreur °C | meteofrance_seamless | 1,29 | 1,38 | +0,09 [-0,03 ; 0,21] | pas de différence sûre |
-| Veille, heure par heure | Température, erreur °C | ecmwf_ifs025 | 1,29 | 1,51 | +0,22 [0,04 ; 0,39] | GRESIL meilleur |
-| Veille, heure par heure | Température, erreur °C | icon_seamless | 1,29 | 1,44 | +0,15 [-0,02 ; 0,33] | pas de différence sûre |
-| Veille, heure par heure | Température, erreur °C | gfs_seamless | 1,29 | 1,60 | +0,31 [0,13 ; 0,50] | GRESIL meilleur |
-| Veille, heure par heure | Vent, erreur m/s | meteofrance_seamless | 0,65 | 1,47 | +0,82 [0,58 ; 1,08] | GRESIL meilleur |
-| Veille, heure par heure | Vent, erreur m/s | ecmwf_ifs025 | 0,65 | 1,09 | +0,44 [0,34 ; 0,54] | GRESIL meilleur |
-| Veille, heure par heure | Vent, erreur m/s | icon_seamless | 0,65 | 1,10 | +0,45 [0,32 ; 0,59] | GRESIL meilleur |
-| Veille, heure par heure | Vent, erreur m/s | gfs_seamless | 0,65 | 0,91 | +0,26 [0,20 ; 0,32] | GRESIL meilleur |
-| Veille, heure par heure | Rafales, erreur m/s | meteofrance_seamless | 1,53 | 2,16 | +0,63 [0,41 ; 0,85] | GRESIL meilleur |
-| Veille, heure par heure | Rafales, erreur m/s | icon_seamless | 1,53 | 2,19 | +0,66 [0,49 ; 0,82] | GRESIL meilleur |
-| Veille, heure par heure | Rafales, erreur m/s | gfs_seamless | 1,53 | 3,81 | +2,28 [1,97 ; 2,59] | GRESIL meilleur |
-| Demi-journées J+1 | Ciel /100 | meteofrance_seamless | 87,6 | 77,1 | +10,5 [3,1 ; 18,1] | GRESIL meilleur |
-| Demi-journées J+1 | Ciel /100 | ecmwf_ifs025 | 87,6 | 79,0 | +8,5 [3,7 ; 13,9] | GRESIL meilleur |
-| Demi-journées J+1 | Ciel /100 | icon_seamless | 87,6 | 79,5 | +8,1 [1,6 ; 14,5] | GRESIL meilleur |
-| Demi-journées J+1 | Ciel /100 | gfs_seamless | 87,6 | 78,4 | +9,2 [4,0 ; 14,5] | GRESIL meilleur |
-| Demi-journées J+1 | Température, erreur °C | meteofrance_seamless | 0,87 | 1,19 | +0,32 [0,15 ; 0,49] | GRESIL meilleur |
-| Demi-journées J+1 | Température, erreur °C | ecmwf_ifs025 | 0,87 | 1,24 | +0,37 [0,11 ; 0,65] | GRESIL meilleur |
-| Demi-journées J+1 | Température, erreur °C | icon_seamless | 0,87 | 1,11 | +0,24 [0,04 ; 0,45] | GRESIL meilleur |
-| Demi-journées J+1 | Température, erreur °C | gfs_seamless | 0,87 | 1,46 | +0,59 [0,26 ; 0,94] | GRESIL meilleur |
-| Demi-journées J+3 | Ciel /100 | meteofrance_seamless | 72,6 | 68,8 | +3,8 [-5,2 ; 12,8] | pas de différence sûre |
-| Demi-journées J+3 | Ciel /100 | ecmwf_ifs025 | 72,6 | 75,3 | −2,8 [-11,2 ; 5,5] | pas de différence sûre |
-| Demi-journées J+3 | Ciel /100 | icon_seamless | 72,6 | 77,1 | −4,5 [-14,0 ; 4,1] | pas de différence sûre |
-| Demi-journées J+3 | Ciel /100 | gfs_seamless | 72,6 | 73,3 | −0,7 [-8,5 ; 7,1] | pas de différence sûre |
-| Demi-journées J+3 | Température, erreur °C | meteofrance_seamless | 1,26 | 1,54 | +0,28 [0,08 ; 0,50] | GRESIL meilleur |
-| Demi-journées J+3 | Température, erreur °C | ecmwf_ifs025 | 1,26 | 1,32 | +0,06 [-0,16 ; 0,28] | pas de différence sûre |
-| Demi-journées J+3 | Température, erreur °C | icon_seamless | 1,26 | 1,07 | −0,19 [-0,38 ; 0,00] | pas de différence sûre |
-| Demi-journées J+3 | Température, erreur °C | gfs_seamless | 1,26 | 1,54 | +0,28 [-0,00 ; 0,55] | pas de différence sûre |
-| Demi-journées J+5 | Ciel /100 | ecmwf_ifs025 | 58,9 | 62,0 | −3,1 [-13,7 ; 8,1] | pas de différence sûre |
-| Demi-journées J+5 | Ciel /100 | icon_seamless | 58,9 | 69,6 | −10,7 [-23,5 ; 1,9] | pas de différence sûre |
-| Demi-journées J+5 | Ciel /100 | gfs_seamless | 58,9 | 63,7 | −4,8 [-13,7 ; 4,1] | pas de différence sûre |
-| Demi-journées J+5 | Température, erreur °C | ecmwf_ifs025 | 1,84 | 1,69 | −0,15 [-0,54 ; 0,24] | pas de différence sûre |
-| Demi-journées J+5 | Température, erreur °C | icon_seamless | 1,84 | 1,75 | −0,09 [-0,51 ; 0,36] | pas de différence sûre |
-| Demi-journées J+5 | Température, erreur °C | gfs_seamless | 1,84 | 2,27 | +0,43 [0,11 ; 0,73] | GRESIL meilleur |
-| Demi-journées J+7 | Ciel /100 | ecmwf_ifs025 | 53,0 | 56,0 | −3,0 [-15,0 ; 9,0] | pas de différence sûre |
-| Demi-journées J+7 | Ciel /100 | gfs_seamless | 53,0 | 45,8 | +7,2 [-7,4 ; 20,6] | pas de différence sûre |
-| Demi-journées J+7 | Température, erreur °C | ecmwf_ifs025 | 1,65 | 1,98 | +0,33 [0,07 ; 0,58] | GRESIL meilleur |
-| Demi-journées J+7 | Température, erreur °C | gfs_seamless | 1,65 | 2,95 | +1,30 [0,79 ; 1,78] | GRESIL meilleur |
-| 2 prochaines heures | Pluie, réussite % | meteofrance_seamless | 54,8 | 43,6 | +11,3 [0,7 ; 16,9] | GRESIL meilleur |
-| 2 prochaines heures | Pluie, réussite % | ecmwf_ifs025 | 54,8 | 30,2 | +24,7 [12,9 ; 33,3] | GRESIL meilleur |
-| 2 prochaines heures | Pluie, réussite % | meteofrance_arome_france | 54,8 | 46,9 | +8,0 [-1,8 ; 16,1] | pas de différence sûre |
-| 2 prochaines heures | Pluie, réussite % | icon_d2 | 54,8 | 45,6 | +9,3 [2,4 ; 14,0] | GRESIL meilleur |
+| Veille, heure par heure | Ciel /100 | meteofrance_seamless | 81,3 | 72,5 | +8,8 [5,1 ; 13,1] | GRESIL meilleur |
+| Veille, heure par heure | Ciel /100 | ecmwf_ifs025 | 81,3 | 80,6 | +0,7 [-2,4 ; 3,9] | pas de différence sûre |
+| Veille, heure par heure | Ciel /100 | icon_seamless | 81,3 | 73,8 | +7,6 [4,0 ; 11,3] | GRESIL meilleur |
+| Veille, heure par heure | Ciel /100 | gfs_seamless | 81,3 | 73,4 | +7,9 [4,1 ; 12,0] | GRESIL meilleur |
+| Veille, heure par heure | Pluie, réussite % | meteofrance_seamless | 50,9 | 43,4 | +7,5 [1,9 ; 13,5] | GRESIL meilleur |
+| Veille, heure par heure | Pluie, réussite % | ecmwf_ifs025 | 50,9 | 45,4 | +5,5 [-0,5 ; 11,7] | pas de différence sûre |
+| Veille, heure par heure | Pluie, réussite % | icon_seamless | 50,9 | 42,9 | +7,9 [3,0 ; 13,1] | GRESIL meilleur |
+| Veille, heure par heure | Pluie, réussite % | gfs_seamless | 50,9 | 46,8 | +4,1 [-0,8 ; 8,9] | pas de différence sûre |
+| Veille, heure par heure | Température, erreur °C | meteofrance_seamless | 1,38 | 1,41 | +0,04 [-0,09 ; 0,15] | pas de différence sûre |
+| Veille, heure par heure | Température, erreur °C | ecmwf_ifs025 | 1,38 | 1,55 | +0,17 [0,02 ; 0,33] | GRESIL meilleur |
+| Veille, heure par heure | Température, erreur °C | icon_seamless | 1,38 | 1,38 | −0,00 [-0,12 ; 0,13] | pas de différence sûre |
+| Veille, heure par heure | Température, erreur °C | gfs_seamless | 1,38 | 1,67 | +0,29 [0,14 ; 0,44] | GRESIL meilleur |
+| Veille, heure par heure | Vent, erreur m/s | meteofrance_seamless | 0,72 | 1,49 | +0,77 [0,61 ; 0,95] | GRESIL meilleur |
+| Veille, heure par heure | Vent, erreur m/s | ecmwf_ifs025 | 0,72 | 1,21 | +0,49 [0,39 ; 0,58] | GRESIL meilleur |
+| Veille, heure par heure | Vent, erreur m/s | icon_seamless | 0,72 | 1,12 | +0,40 [0,29 ; 0,53] | GRESIL meilleur |
+| Veille, heure par heure | Vent, erreur m/s | gfs_seamless | 0,72 | 0,99 | +0,27 [0,22 ; 0,32] | GRESIL meilleur |
+| Veille, heure par heure | Rafales, erreur m/s | meteofrance_seamless | 1,62 | 2,44 | +0,82 [0,67 ; 0,97] | GRESIL meilleur |
+| Veille, heure par heure | Rafales, erreur m/s | icon_seamless | 1,62 | 2,30 | +0,68 [0,54 ; 0,83] | GRESIL meilleur |
+| Veille, heure par heure | Rafales, erreur m/s | gfs_seamless | 1,62 | 3,64 | +2,02 [1,76 ; 2,27] | GRESIL meilleur |
+| Demi-journées J+1 | Ciel /100 | meteofrance_seamless | 81,7 | 77,0 | +4,7 [-0,3 ; 9,7] | pas de différence sûre |
+| Demi-journées J+1 | Ciel /100 | ecmwf_ifs025 | 81,7 | 78,6 | +3,1 [-0,8 ; 7,3] | pas de différence sûre |
+| Demi-journées J+1 | Ciel /100 | icon_seamless | 81,7 | 75,3 | +6,5 [2,5 ; 10,8] | GRESIL meilleur |
+| Demi-journées J+1 | Ciel /100 | gfs_seamless | 81,7 | 74,5 | +7,2 [3,3 ; 11,3] | GRESIL meilleur |
+| Demi-journées J+1 | Température, erreur °C | meteofrance_seamless | 1,02 | 1,28 | +0,25 [0,12 ; 0,38] | GRESIL meilleur |
+| Demi-journées J+1 | Température, erreur °C | ecmwf_ifs025 | 1,02 | 1,31 | +0,28 [0,11 ; 0,45] | GRESIL meilleur |
+| Demi-journées J+1 | Température, erreur °C | icon_seamless | 1,02 | 1,17 | +0,15 [0,02 ; 0,27] | GRESIL meilleur |
+| Demi-journées J+1 | Température, erreur °C | gfs_seamless | 1,02 | 1,61 | +0,58 [0,38 ; 0,79] | GRESIL meilleur |
+| Demi-journées J+3 | Ciel /100 | meteofrance_seamless | 75,9 | 69,3 | +6,6 [0,5 ; 13,0] | GRESIL meilleur |
+| Demi-journées J+3 | Ciel /100 | ecmwf_ifs025 | 75,9 | 74,7 | +1,2 [-4,2 ; 7,1] | pas de différence sûre |
+| Demi-journées J+3 | Ciel /100 | icon_seamless | 75,9 | 70,9 | +5,0 [-1,1 ; 11,1] | pas de différence sûre |
+| Demi-journées J+3 | Ciel /100 | gfs_seamless | 75,9 | 73,0 | +2,9 [-2,6 ; 8,4] | pas de différence sûre |
+| Demi-journées J+3 | Température, erreur °C | meteofrance_seamless | 1,38 | 1,74 | +0,36 [0,21 ; 0,51] | GRESIL meilleur |
+| Demi-journées J+3 | Température, erreur °C | ecmwf_ifs025 | 1,38 | 1,57 | +0,19 [-0,03 ; 0,41] | pas de différence sûre |
+| Demi-journées J+3 | Température, erreur °C | icon_seamless | 1,38 | 1,38 | +0,00 [-0,16 ; 0,17] | pas de différence sûre |
+| Demi-journées J+3 | Température, erreur °C | gfs_seamless | 1,38 | 1,78 | +0,40 [0,20 ; 0,60] | GRESIL meilleur |
+| Demi-journées J+5 | Ciel /100 | ecmwf_ifs025 | 64,8 | 63,4 | +1,4 [-4,3 ; 6,8] | pas de différence sûre |
+| Demi-journées J+5 | Ciel /100 | icon_seamless | 64,8 | 61,8 | +3,0 [-4,3 ; 10,4] | pas de différence sûre |
+| Demi-journées J+5 | Ciel /100 | gfs_seamless | 64,8 | 62,7 | +2,1 [-5,2 ; 9,0] | pas de différence sûre |
+| Demi-journées J+5 | Température, erreur °C | ecmwf_ifs025 | 1,66 | 1,73 | +0,06 [-0,15 ; 0,29] | pas de différence sûre |
+| Demi-journées J+5 | Température, erreur °C | icon_seamless | 1,66 | 1,82 | +0,15 [-0,10 ; 0,42] | pas de différence sûre |
+| Demi-journées J+5 | Température, erreur °C | gfs_seamless | 1,66 | 2,09 | +0,43 [0,20 ; 0,65] | GRESIL meilleur |
+| Demi-journées J+7 | Ciel /100 | ecmwf_ifs025 | 60,1 | 57,9 | +2,2 [-5,6 ; 9,8] | pas de différence sûre |
+| Demi-journées J+7 | Ciel /100 | gfs_seamless | 60,1 | 48,3 | +11,8 [2,0 ; 21,5] | GRESIL meilleur |
+| Demi-journées J+7 | Température, erreur °C | ecmwf_ifs025 | 1,69 | 2,07 | +0,38 [0,15 ; 0,61] | GRESIL meilleur |
+| Demi-journées J+7 | Température, erreur °C | gfs_seamless | 1,69 | 2,40 | +0,71 [0,38 ; 1,02] | GRESIL meilleur |
+| 2 prochaines heures | Pluie, réussite % | meteofrance_seamless | 58,2 | 51,0 | +7,1 [2,2 ; 11,7] | GRESIL meilleur |
+| 2 prochaines heures | Pluie, réussite % | ecmwf_ifs025 | 58,2 | 38,2 | +19,9 [14,3 ; 24,8] | GRESIL meilleur |
+| 2 prochaines heures | Pluie, réussite % | meteofrance_arome_france | 58,2 | 51,9 | +6,3 [2,7 ; 9,7] | GRESIL meilleur |
+| 2 prochaines heures | Pluie, réussite % | icon_d2 | 58,2 | 48,6 | +9,6 [6,5 ; 12,2] | GRESIL meilleur |
 
 ## Veille pour le lendemain, heure par heure : tous les modèles
 
 | Source | Ciel /100 | Pluie, réussite % | Température, erreur °C | Vent, erreur m/s | Rafales, erreur m/s |
 |---|---|---|---|---|---|
-| GRESIL | **84,3** | **48,4** | 1,29 | **0,65** | **1,53** |
-| ecmwf_aifs025_single | 74,1 | 35,1 | 2,07 | 0,95 | - |
-| ecmwf_ifs025 | 83,6 | 36,7 | 1,51 | 1,09 | - |
-| gem_seamless | 75,5 | 31,7 | 1,48 | 1,11 | 4,03 |
-| gfs_seamless | 78,1 | 39,3 | 1,60 | 0,91 | 3,81 |
-| icon_d2 | 77,1 | 31,5 | 1,44 | 1,10 | 2,19 |
-| icon_eu | 78,5 | 40,9 | 1,32 | 0,91 | 2,63 |
-| icon_seamless | 77,1 | 31,5 | 1,44 | 1,10 | 2,19 |
-| knmi_harmonie_arome_europe | 73,1 | 38,7 | 1,62 | 1,43 | 2,69 |
-| meteofrance_arome_france | 73,0 | 30,0 | 1,35 | 1,17 | 2,20 |
-| meteofrance_arpege_europe | 72,0 | 34,1 | 1,46 | 1,41 | 3,37 |
-| meteofrance_seamless | 73,4 | 28,7 | 1,38 | 1,47 | 2,16 |
-| meteoswiss_icon_ch2 | 80,5 | 40,0 | **1,27** | 1,08 | 2,13 |
-| meteoswiss_icon_seamless | 80,5 | 40,0 | **1,27** | 1,08 | 2,13 |
-| ukmo_seamless | 74,5 | 42,1 | 1,49 | 1,06 | 2,70 |
+| GRESIL | **81,3** | **50,9** | 1,38 | **0,72** | **1,62** |
+| ecmwf_aifs025_single | 75,8 | 46,0 | 2,01 | 1,06 | - |
+| ecmwf_ifs025 | 80,6 | 45,4 | 1,55 | 1,21 | - |
+| gem_seamless | 75,8 | 46,0 | 1,56 | 1,19 | 3,86 |
+| gfs_seamless | 73,4 | 46,8 | 1,67 | 0,99 | 3,64 |
+| icon_d2 | 73,8 | 42,9 | **1,38** | 1,12 | 2,30 |
+| icon_eu | 75,1 | 49,1 | 1,45 | 0,97 | 2,60 |
+| icon_seamless | 73,8 | 42,9 | **1,38** | 1,12 | 2,30 |
+| knmi_harmonie_arome_europe | 72,8 | 42,3 | 1,84 | 1,51 | 2,92 |
+| meteofrance_arome_france | 72,6 | 43,6 | 1,41 | 1,20 | 2,44 |
+| meteofrance_arpege_europe | 72,4 | 42,4 | 1,60 | 1,48 | 3,49 |
+| meteofrance_seamless | 72,5 | 43,4 | 1,41 | 1,49 | 2,44 |
+| meteoswiss_icon_ch2 | 77,2 | 47,1 | 1,41 | 1,16 | 2,26 |
+| meteoswiss_icon_seamless | 77,2 | 47,1 | 1,41 | 1,16 | 2,26 |
+| ukmo_seamless | 74,2 | 45,8 | 1,53 | 1,08 | 2,71 |
 
-Cas notés : Ciel /100 258 ; Pluie, réussite % 736 ; Température, erreur °C 736 ; Vent, erreur m/s 736 ; Rafales, erreur m/s 736.
+Cas notés : Ciel /100 538 ; Pluie, réussite % 1720 ; Température, erreur °C 1720 ; Vent, erreur m/s 1720 ; Rafales, erreur m/s 1720.
 Écartés faute de données sur la période (au moins une variable) : ecmwf_aifs025_single, ecmwf_ifs025.
 
 ## Demi-journées J+1 : tous les modèles
 
 | Source | Ciel /100 | Température, erreur °C |
 |---|---|---|
-| GRESIL | **87,6** | **0,87** |
-| ecmwf_aifs025_single | 68,7 | 1,91 |
-| ecmwf_ifs025 | 79,0 | 1,24 |
-| gem_seamless | 71,5 | 1,28 |
-| gfs_seamless | 78,4 | 1,46 |
-| icon_eu | 77,6 | 1,14 |
-| icon_seamless | 79,5 | 1,11 |
-| meteofrance_seamless | 77,1 | 1,19 |
-| meteoswiss_icon_seamless | 81,9 | 1,17 |
-| ukmo_seamless | 76,5 | 1,31 |
+| GRESIL | **81,7** | **1,02** |
+| ecmwf_aifs025_single | 75,7 | 1,86 |
+| ecmwf_ifs025 | 78,6 | 1,31 |
+| gem_seamless | 76,7 | 1,49 |
+| gfs_seamless | 74,5 | 1,61 |
+| icon_eu | 75,4 | 1,30 |
+| icon_seamless | 75,3 | 1,17 |
+| meteofrance_seamless | 77,0 | 1,28 |
+| meteoswiss_icon_seamless | 77,8 | 1,27 |
+| ukmo_seamless | 76,6 | 1,37 |
 
-Cas notés : Ciel /100 62 ; Température, erreur °C 62.
+Cas notés : Ciel /100 144 ; Température, erreur °C 144.
 
 ## Demi-journées J+2 : tous les modèles
 
 | Source | Ciel /100 | Température, erreur °C |
 |---|---|---|
-| GRESIL | **81,0** | 1,15 |
-| ecmwf_aifs025_single | 68,2 | 1,97 |
-| ecmwf_ifs025 | 76,8 | 1,25 |
-| gem_seamless | 69,5 | 1,21 |
-| gfs_seamless | 79,5 | 1,35 |
-| icon_eu | 73,2 | **1,12** |
-| icon_seamless | 73,2 | **1,12** |
-| meteofrance_seamless | 71,8 | 1,39 |
-| meteoswiss_icon_seamless | 77,3 | 1,29 |
-| ukmo_seamless | 69,5 | 1,41 |
+| GRESIL | **79,2** | **1,23** |
+| ecmwf_aifs025_single | 72,3 | 1,93 |
+| ecmwf_ifs025 | 78,9 | 1,42 |
+| gem_seamless | 73,2 | 1,49 |
+| gfs_seamless | 74,0 | 1,69 |
+| icon_eu | 72,4 | 1,32 |
+| icon_seamless | 72,4 | 1,32 |
+| meteofrance_seamless | 73,6 | 1,64 |
+| meteoswiss_icon_seamless | 78,1 | 1,41 |
+| ukmo_seamless | 69,4 | 1,44 |
 
-Cas notés : Ciel /100 60 ; Température, erreur °C 60.
+Cas notés : Ciel /100 142 ; Température, erreur °C 142.
 
 ## Demi-journées J+3 : tous les modèles
 
 | Source | Ciel /100 | Température, erreur °C |
 |---|---|---|
-| GRESIL | 72,6 | 1,26 |
-| ecmwf_aifs025_single | 67,9 | 1,90 |
-| ecmwf_ifs025 | 75,3 | 1,32 |
-| gem_seamless | 63,8 | 1,42 |
-| gfs_seamless | 73,3 | 1,54 |
-| icon_eu | **77,1** | **1,07** |
-| icon_seamless | **77,1** | **1,07** |
-| meteofrance_seamless | 68,8 | 1,54 |
-| meteoswiss_icon_seamless | 75,5 | 1,23 |
-| ukmo_seamless | 70,2 | 1,47 |
+| GRESIL | **75,9** | **1,38** |
+| ecmwf_aifs025_single | 72,1 | 1,83 |
+| ecmwf_ifs025 | 74,7 | 1,57 |
+| gem_seamless | 66,9 | 1,61 |
+| gfs_seamless | 73,0 | 1,78 |
+| icon_eu | 70,9 | 1,38 |
+| icon_seamless | 70,9 | 1,38 |
+| meteofrance_seamless | 69,3 | 1,74 |
+| meteoswiss_icon_seamless | 73,3 | 1,50 |
+| ukmo_seamless | 68,1 | 1,56 |
 
-Cas notés : Ciel /100 58 ; Température, erreur °C 58.
+Cas notés : Ciel /100 140 ; Température, erreur °C 140.
 
 ## Demi-journées J+4 : tous les modèles
 
 | Source | Ciel /100 | Température, erreur °C |
 |---|---|---|
-| GRESIL | 73,5 | 1,30 |
-| ecmwf_aifs025_single | 66,9 | 1,71 |
-| ecmwf_ifs025 | **76,7** | 1,49 |
-| gem_seamless | 62,2 | 1,32 |
-| gfs_seamless | 71,6 | 1,60 |
-| icon_eu | 70,0 | 1,37 |
-| icon_seamless | 70,0 | 1,37 |
-| meteoswiss_icon_seamless | 68,0 | **1,25** |
-| ukmo_seamless | 68,0 | 1,81 |
+| GRESIL | **71,4** | **1,46** |
+| ecmwf_aifs025_single | 70,5 | 1,81 |
+| ecmwf_ifs025 | 70,9 | 1,60 |
+| gem_seamless | 65,5 | 1,66 |
+| gfs_seamless | 68,3 | 1,80 |
+| icon_eu | 67,4 | 1,73 |
+| icon_seamless | 67,4 | 1,73 |
+| meteoswiss_icon_seamless | 65,3 | 1,51 |
+| ukmo_seamless | 64,3 | 1,73 |
 
-Cas notés : Ciel /100 55 ; Température, erreur °C 55.
+Cas notés : Ciel /100 137 ; Température, erreur °C 137.
 Écartés faute de données sur la période (au moins une variable) : meteofrance_seamless.
 
 ## Demi-journées J+5 : tous les modèles
 
 | Source | Ciel /100 | Température, erreur °C |
 |---|---|---|
-| GRESIL | 58,9 | 1,84 |
-| ecmwf_aifs025_single | 64,4 | 1,79 |
-| ecmwf_ifs025 | 62,0 | **1,69** |
-| gem_seamless | 54,4 | 2,01 |
-| gfs_seamless | 63,7 | 2,27 |
-| icon_seamless | **69,6** | 1,75 |
-| ukmo_seamless | 51,9 | 2,06 |
+| GRESIL | 64,8 | **1,66** |
+| ecmwf_aifs025_single | **69,6** | 1,82 |
+| ecmwf_ifs025 | 63,4 | 1,73 |
+| gem_seamless | 60,5 | 1,89 |
+| gfs_seamless | 62,7 | 2,09 |
+| icon_seamless | 61,8 | 1,82 |
+| ukmo_seamless | 57,1 | 2,02 |
 
-Cas notés : Ciel /100 54 ; Température, erreur °C 54.
+Cas notés : Ciel /100 136 ; Température, erreur °C 136.
 Écartés faute de données sur la période (au moins une variable) : icon_eu, meteofrance_seamless, meteoswiss_icon_seamless.
 
 ## Demi-journées J+6 : tous les modèles
 
 | Source | Ciel /100 | Température, erreur °C |
 |---|---|---|
-| GRESIL | **63,1** | 1,86 |
-| ecmwf_aifs025_single | 54,4 | **1,68** |
-| ecmwf_ifs025 | 56,3 | 1,98 |
-| gem_seamless | 57,7 | 2,42 |
-| gfs_seamless | 53,7 | 2,95 |
-| icon_seamless | 55,0 | 2,22 |
-| ukmo_seamless | 57,1 | 2,08 |
+| GRESIL | 62,4 | **1,75** |
+| ecmwf_aifs025_single | **65,5** | 1,85 |
+| ecmwf_ifs025 | 61,1 | 1,94 |
+| gem_seamless | 62,2 | 2,02 |
+| gfs_seamless | 51,9 | 2,46 |
+| icon_seamless | 54,8 | 2,52 |
+| ukmo_seamless | 52,2 | 2,10 |
 
-Cas notés : Ciel /100 52 ; Température, erreur °C 52.
+Cas notés : Ciel /100 134 ; Température, erreur °C 134.
 Écartés faute de données sur la période (au moins une variable) : icon_eu, meteofrance_seamless, meteoswiss_icon_seamless.
 
 ## Demi-journées J+7 : tous les modèles
 
 | Source | Ciel /100 | Température, erreur °C |
 |---|---|---|
-| GRESIL | 53,0 | **1,65** |
-| ecmwf_aifs025_single | 47,2 | 1,71 |
-| ecmwf_ifs025 | **56,0** | 1,98 |
-| gem_seamless | 47,0 | 2,75 |
-| gfs_seamless | 45,8 | 2,95 |
+| GRESIL | 60,1 | **1,69** |
+| ecmwf_aifs025_single | **61,1** | 2,02 |
+| ecmwf_ifs025 | 57,9 | 2,07 |
+| gem_seamless | 53,3 | 2,32 |
+| gfs_seamless | 48,3 | 2,40 |
 
-Cas notés : Ciel /100 50 ; Température, erreur °C 50.
+Cas notés : Ciel /100 132 ; Température, erreur °C 132.
 Écartés faute de données sur la période (au moins une variable) : icon_eu, icon_seamless, meteofrance_seamless, meteoswiss_icon_seamless, ukmo_seamless.
 
 ## Pluie dans les 2 heures (tranches de 20 min) : toutes les sources
 
 | Source | Pluie, réussite % |
 |---|---|
-| GRESIL | **54,8** |
-| dmi_harmonie_arome_europe | 42,6 |
-| ecmwf_ifs025 | 30,2 |
-| icon_d2 | 45,6 |
-| knmi_harmonie_arome_europe | 42,7 |
-| meteofrance_arome_france | 46,9 |
-| meteofrance_seamless | 43,6 |
-| meteoswiss_icon_ch1 | 47,2 |
-| meteoswiss_icon_ch2 | 46,1 |
+| GRESIL | **58,2** |
+| dmi_harmonie_arome_europe | 46,3 |
+| ecmwf_ifs025 | 38,2 |
+| icon_d2 | 48,6 |
+| knmi_harmonie_arome_europe | 44,8 |
+| meteofrance_arome_france | 51,9 |
+| meteofrance_seamless | 51,0 |
+| meteoswiss_icon_ch1 | 50,2 |
+| meteoswiss_icon_ch2 | 49,6 |
 
-Cas notés : Pluie, réussite % 4488.
+Cas notés : Pluie, réussite % 9930.
 
