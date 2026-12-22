@@ -47,6 +47,7 @@ def decide(p):
 
 
 def main():
+    import comparatif   # here: comparatif imports this module
     runs = fetch_journal()
     if not runs:
         raise SystemExit('journal vide')
@@ -72,6 +73,8 @@ def main():
                 hour[band]['cond'][0].append(decide(H['probas'][i])); hour[band]['cond'][1].append(o['cat'])
             if o.get('pluie_mm') is not None:
                 hour[band]['rain'][0].append(H['pluie_proba'][i] >= .5); hour[band]['rain'][1].append(o['pluie_mm'] >= score.RAIN_HOUR)
+            # temperature of the START of the hour since 10 Oct 2026 (see comparatif.instant)
+            o = obs.get(comparatif.instant(made, t)) or {}
             if o.get('temperature') is not None and H['temperature'][i] is not None:
                 hour[band]['temp'].append(abs(H['temperature'][i] - o['temperature']))
         for j in r.get('jours', []):

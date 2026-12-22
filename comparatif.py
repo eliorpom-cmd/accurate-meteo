@@ -38,6 +38,16 @@ def fetch_journal():
     return sorted(runs, key=lambda r: r['made'])
 
 
+# Since this commit (fe3b8ec7), a journal row labelled with the hour ENDING at t holds the sky, rain and gusts of that
+# hour, but the temperature and wind of its START (t - 1 h), as the site shows them (see prevoir.py).
+START_VALUES_SINCE = datetime(2026, 10, 10, 12, 28, tzinfo=timezone.utc)
+
+
+def instant(made, t):
+    """Time at which the temperature and wind of the journal row `t` are valid."""
+    return t - timedelta(hours=1) if made >= START_VALUES_SINCE else t
+
+
 def gresil_hourly(runs):
     """For each target hour, the forecast of the last run recorded at least 24 h before (same lead as previous_day1)."""
     out = {}
@@ -48,9 +58,12 @@ def gresil_hourly(runs):
         for i, ts in enumerate(H['heure_utc']):
             t = datetime.fromisoformat(ts)
             if t - r['made'] >= timedelta(hours=24):
-                out[t] = {'cat': bilan.decide(H['probas'][i]) if H['probas'][i] else None,
-                          'pluie': H['pluie_proba'][i] >= .5 if H['pluie_proba'][i] is not None else None,
-                          'temperature': H['temperature'][i], 'vent': H['vent_ms'][i], 'rafales': H['rafales_ms'][i]}
+                out.setdefault(t, {}).update(cat=bilan.decide(H['probas'][i]) if H['probas'][i] else None,
+                                             pluie=H['pluie_proba'][i] >= .5 if H['pluie_proba'][i] is not None else None,
+                                             rafales=H['rafales_ms'][i])
+            t = instant(r['made'], t)
+            if t - r['made'] >= timedelta(hours=24):
+                out.setdefault(t, {}).update(temperature=H['temperature'][i], vent=H['vent_ms'][i])
     return out
 
 
