@@ -214,7 +214,8 @@ def main(out_path):
 
     # ---------- hour by hour, until the end of the 7th day ----------
     # The hourly models were trained on day-before forecasts: beyond 48 h the fine models are missing,
-    # so those hours are flagged as less precise (the half-day models stay the reference there)
+    # so those hours are flagged as less precise (the half-day models stay the reference there) and their temperature
+    # comes from a model of its own (heure_loin_temperature)
     start = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
     last_day = now.astimezone(score.PARIS).date() + timedelta(days=7)
     # last key = end of the 23-24 h hour (keys are hour ends, published hours carry their start)
@@ -227,6 +228,13 @@ def main(out_path):
     rows = [modeles.row(k, fcs, hourly_models) for k in [keys[0] - timedelta(hours=1)] + keys]
     cond, rain = run('heure_condition', rows[1:]), run('heure_pluie', rows[1:])
     temp, wind = run('heure_temperature', rows), run('heure_vent', rows)
+    # Far hours: the hourly temperature model never saw the fine models missing and drifts several degrees too warm,
+    # a model trained on forecasts of the same lead takes over
+    far = [i for i in range(len(rows)) if (keys[0] + timedelta(hours=i - 1) - now).total_seconds() >= score.FAR_HOURS * 3600]
+    if far:
+        far_rows = [modeles.row(keys[0] + timedelta(hours=i - 1), fcs, trend_models) for i in far]
+        for i, x in zip(far, run('heure_loin_temperature', far_rows)):
+            temp[i] = x
     gust = run('heure_rafales', rows[1:])
     heures = []
     for i, k in enumerate(keys):

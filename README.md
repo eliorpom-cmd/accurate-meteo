@@ -151,7 +151,7 @@ Example, to paste into any web page (no build step, no key):
 - Forecast archives start in early 2024: 2.7 years of training, no more.
 - One grid point, one station. Adding neighbouring grid points is the most promising next gain.
 - The 2-hour archive (first hours of each run) is kinder than live conditions; the `journal` branch measures the real thing.
-- Hour-by-hour models are trained on next-day forecasts; beyond 48 h, hours are flagged `precision_reduite`.
+- Hour-by-hour models are trained on next-day forecasts; beyond 48 h, hours are flagged `precision_reduite` and their temperature comes from a model of its own, trained on forecasts made 2 to 7 days ahead.
 
 ## Data and licences
 

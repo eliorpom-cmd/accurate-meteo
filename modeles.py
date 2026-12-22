@@ -6,6 +6,7 @@ so both always line up column for column.
 Frozen models (HistGradientBoosting, every parameter of every weather model, no live observations):
   - heure_*  : hourly, forecast made the day before (score.HOURLY_MODELS)
                condition (daytime), pluie (rain ≥ 0.2 mm in the hour, day and night), temperature, vent, rafales
+  - heure_loin_temperature: hourly temperature beyond score.FAR_HOURS, trained on forecasts 2 to 7 days ahead
   - bloc{L}_*: morning / afternoon half-days, L = 1..7 days ahead (score.TREND_MODELS)
                condition, temperature (mean), rafales (max)
   - pluie2h  : rain in 20-minute slots over the next 2 hours (score.NOWCAST_MODELS)
@@ -20,6 +21,35 @@ NOW_CTX = ['relative_humidity_2m', 'cloud_cover', 'shortwave_radiation', 'wind_s
            'pressure_msl', 'precipitation', 'temperature_2m']
 SLOT = timedelta(minutes=20)
 RAIN_2H_THRESHOLD = 0.38  # probability above which a slot is announced rainy (chosen on training months)
+
+
+class SoftClassifier:
+    """Average of several gentle classifiers. Used for the sky 3 to 7 days ahead, where the weather models are often
+    wrong and a sharper classifier trusts them too much."""
+
+    def __init__(self, ests):
+        self.ests, self.classes_ = ests, ests[0].classes_
+
+    def predict_proba(self, X):
+        return np.mean([e.predict_proba(X) for e in self.ests], axis=0)
+
+
+class MixRegressor:
+    """Half direct forecast, half "mean of the weather models + learned correction". `cols` are the columns of X holding
+    the forecast variable itself. The second half follows the models outside the range seen in training."""
+
+    def __init__(self, direct, residuals, cols):
+        self.direct, self.residuals, self.cols = direct, residuals, cols
+
+    def mean(self, X):
+        V = np.asarray(X, dtype=float)[:, self.cols]
+        n = (~np.isnan(V)).sum(axis=1)
+        return np.where(n > 0, np.nansum(V, axis=1) / np.maximum(n, 1), np.nan)
+
+    def predict(self, X):
+        direct, mean = self.direct.predict(X), self.mean(X)
+        other = mean + np.mean([e.predict(X) for e in self.residuals], axis=0)
+        return np.where(np.isnan(mean), direct, (direct + other) / 2)   # no model at all: direct forecast only
 
 
 def hours(H, suffix=''):

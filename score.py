@@ -43,8 +43,10 @@ LAT, LON, ELEV = VILLE['latitude'], VILLE['longitude'], VILLE['altitude_m']
 # the honest test. A city can override them with "periode": {"tranches": [[start, end], …], "test_depuis": date}.
 _P = VILLE.get('periode', {})
 CHUNKS = [tuple(t) for t in _P.get('tranches', [('2024-02-01', '2024-12-31'), ('2025-01-01', '2025-09-30'),
-                                                ('2025-10-01', '2026-10-08')])]
+                                                ('2025-10-01', '2026-10-08'),
+                                                ('2026-10-09', '2026-12-21')])]
 START, END = CHUNKS[0][0], CHUNKS[-1][1]
+FAR_HOURS = VILLE.get('heures_loin', 48)   # lead (h) from which hourly temperature comes from its long-range model
 TEST_FROM = date.fromisoformat(_P.get('test_depuis', '2025-10-01'))
 PARIS = ZoneInfo(VILLE.get('fuseau', 'Europe/Paris'))  # local time (name kept from the first version)
 MF = 'https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE'
