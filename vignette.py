@@ -47,11 +47,12 @@ def badge(im, x, y, size):
     size = int(size)
     tile = Image.new('RGB', (size, size), BRAND)
     td = ImageDraw.Draw(tile)
-    u, step = size / 48, 7.2
-    for i in range(-1, 8):
-        for j in range(-1, 8):
-            cx, cy = 1 + j * step + (step / 2 if i % 2 else 0), 1 + i * step
-            r = .4 + 3.3 * min(1, max(0, (cy * .85 + (48 - cx) * .55) / 58)) ** 1.2
+    # 45-degree lattice centred in the tile; the radius only depends on the diagonal, the biggest dots merge
+    u, step = size / 48, 9.6
+    for k in range(11):
+        for j in range(6 - k % 2):
+            cx, cy = (j + k % 2 / 2) * step, k * step / 2
+            r = .2 + 4.4 * ((48 - cx + cy) / 96) ** 1.35
             td.ellipse([(cx - r) * u, (cy - r) * u, (cx + r) * u, (cy + r) * u], fill='#ffffff')
     mask = Image.new('L', (size, size), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=size * .22, fill=255)
