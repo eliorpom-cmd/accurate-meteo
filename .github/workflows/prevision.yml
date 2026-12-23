@@ -41,7 +41,7 @@ jobs:
           done
           cp out/grenoble/prevision.json out/grenoble/og.png out/
         env:
-          # optional: today's past hours measured at the station (Météo-France real-time API); without it, sky only
+          # optional, Météo-France: today's past hours measured at the station, and the PIAF rain nowcast kept in the journal
           MF_API_KEY: ${{ secrets.MF_API_KEY }}
 
       - name: Publish on the prevision branch

@@ -11,6 +11,7 @@ import joblib
 import numpy as np
 import blend
 import modeles
+import piaf
 import radar
 import score
 import vignette
@@ -99,7 +100,7 @@ def run(name, rows):
     return [float(x) for x in m['est'].predict(X)]
 
 
-MF_OBS = 'https://public-api.meteofrance.fr/public/DPObs/station/horaire'
+MF_OBS = 'https://public-api.meteofrance.fr/public/DPObs/v2/station/horaire'
 
 
 def station_hour(t):
@@ -110,18 +111,19 @@ def station_hour(t):
         return None
     url = f'{MF_OBS}?id_station={score.STATION}&date={t:%Y-%m-%dT%H:%M:%SZ}&format=json'
     try:  # curl: same certificate trouble as Météo-France's file server with some Python builds
-        d = json.loads(subprocess.run(['curl', '-sf', '--max-time', '20', '-H', f'apikey: {key}', url],
-                                      capture_output=True, check=True).stdout)
+        # key through stdin and error type only: the command line would otherwise end up in the public workflow logs
+        d = json.loads(subprocess.run(['curl', '-sf', '--max-time', '20', '-H', '@-', url],
+                                      input=f'apikey: {key}'.encode(), capture_output=True, check=True).stdout)
     except Exception as e:
-        print(f'  station {t:%H} h indisponible : {e}', flush=True)
+        print(f'  station {t:%H} h indisponible : {type(e).__name__}', flush=True)
         return None
     d = d[0] if isinstance(d, list) and d else d if isinstance(d, dict) else None
     if not d or not str(d.get('validity_time', '')).startswith(t.strftime('%Y-%m-%dT%H')):
         return None
     num = lambda k: None if d.get(k) in (None, '') else float(d[k])
-    tk, gust = num('t'), num('fxi') if num('fxi') is not None else num('fxy')
+    tk = num('t')
     return {'temperature': None if tk is None else tk - 273.15, 'pluie_mm': num('rr1'),
-            'vent': num('ff'), 'rafales': gust}
+            'vent': num('ff'), 'rafales': num('raf')}   # raf = instant gust, the archives' FXI (fxy = 10-min mean)
 
 
 def sky_today(start, end):
@@ -309,6 +311,7 @@ def main(out_path):
     # frames overlap from one hour to the next): material for a future radar-based 2-hour rain model
     if now.minute < 15:
         journal['radar'] = radar.record()
+        journal['piaf'] = piaf.record(now)   # Météo-France's own 3-hour rain nowcast, to compare with ours
     jpath = os.path.join(os.path.dirname(out_path) or '.', 'journal', now.strftime('%Y-%m-%dT%HZ') + '.json')
     os.makedirs(os.path.dirname(jpath), exist_ok=True)
     with open(jpath, 'w') as f:
